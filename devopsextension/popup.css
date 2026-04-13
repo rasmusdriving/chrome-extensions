@@ -1,0 +1,424 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #e1e4e8;
+  --text: #1e1e1e;
+  --text-muted: #5c5c5c;
+  --text-subtle: #6a6a6a;
+  --accent: #0078d4;
+  --accent-hover: #106ebe;
+  --accent-soft: rgba(0, 120, 212, 0.07);
+  --accent-soft-hover: rgba(0, 120, 212, 0.11);
+  --unread-bar: #0078d4;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --shadow-header: 0 1px 0 rgba(0, 0, 0, 0.06);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  --row-hover: #f0f4f8;
+  --btn-disabled-bg: #999;
+  --mark-read-hover-border: #ccc;
+  --mark-read-hover-color: #107c10;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1b1b1f;
+  --surface: #252526;
+  --border: #3c3c3c;
+  --text: #e8e8e8;
+  --text-muted: #b0b0b0;
+  --text-subtle: #9d9d9d;
+  --accent: #4daafc;
+  --accent-hover: #7eb8fc;
+  --accent-soft: rgba(77, 170, 252, 0.14);
+  --accent-soft-hover: rgba(77, 170, 252, 0.22);
+  --unread-bar: #4daafc;
+  --shadow-header: 0 1px 0 rgba(0, 0, 0, 0.35);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  --row-hover: #2d2d30;
+  --btn-disabled-bg: #5c5c5c;
+  --mark-read-hover-border: #6a6a6a;
+  --mark-read-hover-color: #6ccb6f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 400px;
+  max-height: 500px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  max-height: 500px;
+  background: var(--surface);
+}
+
+header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: var(--surface);
+}
+
+header h1 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-theme:hover {
+  background: var(--row-hover);
+  color: var(--accent);
+}
+
+.btn-theme:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: normal;
+}
+
+.state-message {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.state-message p {
+  margin-bottom: 10px;
+}
+
+.state-title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.state-detail {
+  max-width: 280px;
+  margin: 0 auto 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.state-message a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.state-message a:hover {
+  text-decoration: underline;
+}
+
+.state-message a:focus-visible {
+  outline: none;
+  border-radius: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+.btn-retry {
+  display: block;
+  margin: 14px auto 0;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 22px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-retry:hover {
+  background: var(--accent-hover);
+}
+
+.btn-retry:disabled {
+  background: var(--btn-disabled-bg);
+  cursor: default;
+}
+
+.btn-retry:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Ticket list */
+.ticket-list {
+  overflow-y: auto;
+  flex: 1;
+  background: var(--surface);
+}
+
+.ticket-wrapper {
+  border-bottom: 1px solid var(--border);
+}
+
+.ticket-wrapper:last-child {
+  border-bottom: none;
+}
+
+.ticket-row {
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ticket-row:hover {
+  background: var(--row-hover);
+}
+
+.ticket-row.has-unread {
+  box-shadow: inset 3px 0 0 var(--unread-bar);
+  background: var(--accent-soft);
+}
+
+.ticket-row.has-unread:hover {
+  background: var(--accent-soft-hover);
+}
+
+/* Work item ID chip */
+.ticket-id {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: -0.02em;
+}
+
+/* State badge */
+.state-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  min-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Ticket title */
+.ticket-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.38;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Right side controls */
+.ticket-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.notif-dot {
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.ext-link {
+  color: var(--text-subtle);
+  text-decoration: none;
+  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ext-link:hover {
+  background: var(--row-hover);
+  color: var(--accent);
+}
+
+.ext-link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Expandable detail */
+.ticket-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+  background: var(--surface);
+}
+
+.ticket-wrapper.expanded .ticket-detail {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: var(--text-muted);
+  padding: 10px 16px 6px;
+}
+
+.activity-section {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.activity-section .detail-item:first-of-type {
+  padding-top: 4px;
+}
+
+.detail-item {
+  padding: 8px 16px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.detail-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.comment-author {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.comment-text {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.state-change-text {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.btn-mark-read {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-mark-read:hover {
+  background: var(--row-hover);
+  border-color: var(--mark-read-hover-border);
+  color: var(--mark-read-hover-color);
+}
+
+.btn-mark-read:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.loading {
+  padding: 14px 16px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.no-comments {
+  padding: 14px 16px;
+  font-size: 11px;
+  color: var(--text-subtle);
+  font-style: italic;
+}

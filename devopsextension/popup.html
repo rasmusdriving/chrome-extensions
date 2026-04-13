@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DevOps Comments</h1>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="btn-theme" aria-pressed="false" aria-label="Switch to dark mode" title="Dark mode">
+          <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <span id="lastPoll" class="meta"></span>
+      </div>
+    </header>
+
+    <div id="loginMessage" class="state-message" hidden>
+      <p class="state-title">Your Azure DevOps session expired.</p>
+      <p class="state-detail">Automatic retries are paused to avoid repeated login tabs and 2FA prompts.</p>
+      <a href="https://netsurvey.visualstudio.com" target="_blank" rel="noopener">Open Azure DevOps to sign in</a>
+      <button id="retryBtn" class="btn-retry">Check again</button>
+    </div>
+
+    <div id="errorMessage" class="state-message" hidden>
+      <p>Couldn't reach Azure DevOps — will retry in 5 min</p>
+    </div>
+
+    <div id="emptyMessage" class="state-message" hidden>
+      <p>No active tickets</p>
+    </div>
+
+    <div id="ticketList" class="ticket-list"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "DevOps Comment Notifier",
+  "version": "1.0.0",
+  "description": "Get notified when someone comments on your Azure DevOps tickets and create DevOps bugs from HubSpot tickets.",
+  "permissions": ["alarms", "storage", "notifications", "tabs", "cookies"],
+  "host_permissions": [
+    "https://*.visualstudio.com/*",
+    "https://dev.azure.com/*",
+    "https://*.hubspot.com/*",
+    "https://*.hubapi.com/*",
+    "https://papers-witness-licensed-sue.trycloudflare.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.hubspot.com/*"],
+      "js": ["hubspot-dom.js", "hubspot-content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
